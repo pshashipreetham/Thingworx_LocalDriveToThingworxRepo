@@ -101,6 +101,7 @@
                                                 nameMask: "*"
                                             });
                                         
+<<<<<<< HEAD
                                             let now = new Date().getTime();
                                             let twentyFourHours = 24 * 60 * 60 * 1000;
                                         
@@ -131,16 +132,49 @@
                                                 if (file.size) {
                                                     size = Math.round(file.size / 1024);
                                                 }
+=======
+                                            for (let i = 0; i < files.rows.length; i++) {
+                                        
+                                                let file = files.rows[i];
+                                                let size = 0;
+                                                if (file.size) {
+                                                    size = Math.round(file.size / 1024);
+                                                }
+                                                let uploadDate = "";
+                                        
+                                                if (file.lastModifiedDate) {
+                                        
+                                                    let d = new Date(file.lastModifiedDate);
+                                        
+                                                    let day = ("0" + d.getDate()).slice(-2);
+                                                    let month = ("0" + (d.getMonth() + 1)).slice(-2);
+                                                    let year = d.getFullYear().toString().slice(-2);
+                                        
+                                                    let hour = ("0" + d.getHours()).slice(-2);
+                                                    let minute = ("0" + d.getMinutes()).slice(-2);
+                                        
+                                                    uploadDate = day + "-" + month + "-" + year + " " + hour + ":" + minute;
+                                                }
+>>>>>>> 8b624a469fe81b2563948b8537c4f81a32a3c449
                                         
                                                 result.AddRow({
                                                     FileName: file.name,
                                                     FileSize: size + " KB",
+<<<<<<< HEAD
                                                     UploadDate: file.lastModifiedDate,
+=======
+                                                    UploadDate: uploadDate,
+>>>>>>> 8b624a469fe81b2563948b8537c4f81a32a3c449
                                                     Download: file.downloadLink
                                                 });
                                             }
                                         
+<<<<<<< HEAD
                                         } catch (e) {
+=======
+                                        }
+                                        catch (e) {
+>>>>>>> 8b624a469fe81b2563948b8537c4f81a32a3c449
                                         
                                             logger.error("SERVICE ERROR: " + e.message);
                                         

@@ -47,7 +47,11 @@
                  ordinal="2"></FieldDefinition>
                 <FieldDefinition
                  aspect.isPrimaryKey="false"
+<<<<<<< HEAD
                  baseType="DATETIME"
+=======
+                 baseType="STRING"
+>>>>>>> 8b624a469fe81b2563948b8537c4f81a32a3c449
                  description=""
                  name="UploadDate"
                  ordinal="3"></FieldDefinition>
